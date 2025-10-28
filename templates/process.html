@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Video</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>License Plate Detection</h1>
+    <video id="videoPlayer" controls>
+        <source src="/video/{{ video }}">
+        Your browser does not support the video tag.
+    </video>
+    <br><br>
+    <button id="startBtn">Start Processing</button>
+    <h2>Detected License Plates:</h2>
+    <ul id="platesList"></ul>
+    <p id="status">Video loaded. Click "Start Processing" to begin detection.</p>
+
+    <script>
+        const socket = io();
+        const platesList = document.getElementById('platesList');
+        const status = document.getElementById('status');
+        const startBtn = document.getElementById('startBtn');
+
+        startBtn.addEventListener('click', function() {
+            startBtn.disabled = true;
+            status.textContent = 'Processing...';
+            socket.emit('start_processing', {video: '{{ video }}'});
+        });
+
+        socket.on('plate_detected', function(data) {
+            const li = document.createElement('li');
+            li.textContent = `${data.plate} - ${data.timestamp}`;
+            platesList.appendChild(li);
+        });
+
+        socket.on('processing_complete', function() {
+            status.textContent = 'Processing complete!';
+        });
+    </script>
+</body>
+</html>
