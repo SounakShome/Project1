@@ -1,7 +1,7 @@
-Flask==3.0.0
-opencv-python==4.8.1.78
-pytesseract==0.3.10
-pymongo==4.6.0
-Pillow==10.1.0
-flask-socketio==5.3.6
-python-socketio==5.10.0
+Flask
+flask-socketio
+pymongo
+opencv-python
+pytesseract
+python-dotenv
+eventlet
